@@ -1,0 +1,42 @@
+SecondBrain Voice Log
+Title: Friday halaqa planning
+Date: 2026-12-10 09:15
+Source file: C19_20261210_091500.wav
+Engine: mw/whisperkit (whisperkit-large-v3-turbo)
+Speakers: Fahad, Speaker 2
+Recording ID: eaf6f04a2e19616e
+
+Summary
+The speakers planned the Friday halaqa and logistics.
+Key phrase: «وعليكم السلام. أقترح أن نبدأ بعد صلاة المغرب مباشرة.» (English: gloss)
+
+Speakers
+- Fahad: organiser
+
+Key Points
+- Start after Maghrib (Fahad)
+
+Decisions
+- Book the hall (Fahad)
+
+Action Items
+- Book the hall by Wednesday (owner: Fahad) (due: Wednesday)
+- Send invitations to families (owner: Speaker 2) (due: none stated)
+
+Notable Quotes
+- Speaker 2: «وعليكم السلام. أقترح أن نبدأ بعد صلاة المغرب مباشرة.» (English: gloss)
+
+Open Questions
+- None
+
+Tags
+voice-log halaqa planning
+
+FULL TRANSCRIPT
+
+[00:00:01] Fahad: Assalamu alaikum, let's review the plan for Friday's halaqa.
+[00:00:06] Speaker 2: وعليكم السلام. أقترح أن نبدأ بعد صلاة المغرب مباشرة.
+[00:00:12] Fahad: Agreed. I'll book the hall by Wednesday — سأحجز القاعة يوم الأربعاء.
+[00:00:20] Speaker 2: وأنا سأرسل الدعوات للعائلات.
+[00:00:26] Fahad: Great, and let's keep it to one hour. إن شاء الله.
+

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Mock `mount` listing. MOCK_MOUNT_OUTPUT = file with fake mount table.
+[ -n "${MOCK_MOUNT_OUTPUT:-}" ] && [ -f "$MOCK_MOUNT_OUTPUT" ] && cat "$MOCK_MOUNT_OUTPUT"
+echo "/dev/disk3s1s1 on / (apfs, sealed, local, read-only, journaled)"
+exit 0

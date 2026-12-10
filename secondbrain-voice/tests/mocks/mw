@@ -1,0 +1,30 @@
+#!/bin/bash
+# Mock MacWhisper Pro CLI. Records every invocation; behaviour via env:
+#   MOCK_MW_MODE      ok | fail | hang | empty   (default ok)
+#   MOCK_MW_FAIL_MODEL  model name that should fail (A/B tests)
+#   MOCK_MW_TRANSCRIPT  default transcript file
+#   MOCK_MW_TRANSCRIPT_DIR  optional dir with <audio-basename>.txt overrides
+#   MOCK_LOG_DIR      where calls are logged
+log="${MOCK_LOG_DIR:?}/mw.calls"
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"$log"
+out="" model=""
+for audio in "$@"; do :; done
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --output) out="$2"; shift ;;
+    --model) model="$2"; shift ;;
+  esac
+  shift
+done
+if [ -n "${MOCK_MW_FAIL_MODEL:-}" ] && [ "$model" = "$MOCK_MW_FAIL_MODEL" ]; then echo "mw: model crashed" >&2; exit 2; fi
+case "${MOCK_MW_MODE:-ok}" in
+  fail)  echo "mw: Error: transcription engine failed to load" >&2; exit 1 ;;
+  hang)  exec sleep 30 ;;
+  empty) printf '\n   \n'; exit 0 ;;
+esac
+src="${MOCK_MW_TRANSCRIPT:?}"
+b=$(basename "$audio")
+[ -n "${MOCK_MW_TRANSCRIPT_DIR:-}" ] && [ -f "$MOCK_MW_TRANSCRIPT_DIR/$b.txt" ] && src="$MOCK_MW_TRANSCRIPT_DIR/$b.txt"
+# Emulate a CLI that colours its output on the way (ANSI + CR noise).
+if [ -n "$out" ]; then cat "$src" >"$out"; else printf '\033[0m'; cat "$src" | sed 's/$/\r/'; fi
+exit 0

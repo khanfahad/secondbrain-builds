@@ -1,0 +1,8 @@
+2026-12-10T20:09:48+0000 [INFO] run start (v2.0.0, pid 32715, engine=whisperkit, ab=0)
+2026-12-10T20:09:48+0000 [INFO] claimed: C19_20261210_091500.wav
+2026-12-10T20:09:49+0000 [INFO] processing C19_20261210_091500.wav (date 2026-12-10 09:15, attempt 1/3)
+2026-12-10T20:09:49+0000 [INFO] transcribed with mw/whisperkit (whisperkit-large-v3-turbo)
+2026-12-10T20:09:49+0000 [INFO] Obsidian: appended 'Friday halaqa planning' to 2026-12-10.md
+2026-12-10T20:09:49+0000 [INFO] UGOS: wrote 2026-12-10_0915_C19_20261210_091500.txt
+2026-12-10T20:09:49+0000 [INFO] done: C19_20261210_091500.wav -> 03-Archive/2026-12-10 (ok)
+2026-12-10T20:09:49+0000 [INFO] run end: done=1 failed=0 clinical_held=0 claimed=1

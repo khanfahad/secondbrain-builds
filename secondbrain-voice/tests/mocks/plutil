@@ -1,0 +1,5 @@
+#!/bin/bash
+# Mock plutil -lint using Python's plistlib (same XML plist grammar).
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"${MOCK_LOG_DIR:?}/plutil.calls"
+[ "$1" = "-lint" ] || exit 0
+python3 -c 'import plistlib,sys; plistlib.load(open(sys.argv[1],"rb"))' "$2" && echo "$2: OK"

@@ -1,0 +1,3 @@
+#!/bin/bash
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"${MOCK_LOG_DIR:?}/osascript.calls"
+exit 0

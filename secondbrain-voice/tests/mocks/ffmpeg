@@ -1,0 +1,5 @@
+#!/bin/bash
+# Mock ffmpeg: copies input to the last argument (output path).
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"${MOCK_LOG_DIR:?}/ffmpeg.calls"
+in=""; prev=""; for a in "$@"; do [ "$prev" = "-i" ] && in="$a"; prev="$a"; last="$a"; done
+cp "$in" "$last"

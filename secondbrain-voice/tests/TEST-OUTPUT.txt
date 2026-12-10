@@ -1,0 +1,127 @@
+== Environment
+   date:    2026-12-10 20:10:51 UTC
+   host:    Linux 6.18.44-fc-v1478 x86_64
+   python:  Python 3.13.18
+== Syntax check (bash -n)
+   ok: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+   ok: GNU bash, version 3.2.57(2)-release (x86_64-unknown-linux-gnu)
+== Plist template is well-formed XML
+   ok: keys EnvironmentVariables, ExitTimeOut, Label, LimitLoadToSessionType, Nice, ProcessType, ProgramArguments, RunAtLoad, StandardErrorPath, StandardOutPath, StartInterval, StartOnMount, ThrottleInterval, WorkingDirectory
+== shellcheck
+   ok: shellcheck 0.11.0 (severity >= warning): clean
+
+== End-to-end suite under: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+test_bilingual_recording_end_to_end (__main__.T01_HappyPath.test_bilingual_recording_end_to_end) ... ok
+test_duplicate_content_is_not_logged_twice (__main__.T01_HappyPath.test_duplicate_content_is_not_logged_twice) ... ok
+test_file_still_arriving_is_skipped (__main__.T01_HappyPath.test_file_still_arriving_is_skipped) ... ok
+test_ignores_appledouble_partial_and_non_audio (__main__.T01_HappyPath.test_ignores_appledouble_partial_and_non_audio) ... ok
+test_mtime_used_when_filename_has_no_date (__main__.T01_HappyPath.test_mtime_used_when_filename_has_no_date) ... ok
+test_second_recording_appends_and_rerun_is_idempotent (__main__.T01_HappyPath.test_second_recording_appends_and_rerun_is_idempotent) ... ok
+test_both_engines_fail_retry_then_failed_folder (__main__.T02_Fallback.test_both_engines_fail_retry_then_failed_folder) ... ok
+test_fallback_when_mw_binary_missing (__main__.T02_Fallback.test_fallback_when_mw_binary_missing) ... ok
+test_fallback_when_mw_fails (__main__.T02_Fallback.test_fallback_when_mw_fails) ... ok
+test_fallback_when_mw_returns_empty (__main__.T02_Fallback.test_fallback_when_mw_returns_empty) ... ok
+test_fallback_when_mw_times_out (__main__.T02_Fallback.test_fallback_when_mw_times_out) ... ok
+test_classifier_table (__main__.T03_ClinicalGuard.test_classifier_table) ... ok
+test_clinical_files_never_reach_mw_obsidian_or_ugos (__main__.T03_ClinicalGuard.test_clinical_files_never_reach_mw_obsidian_or_ugos) ... ok
+test_clinical_guard_survives_fallback_path (__main__.T03_ClinicalGuard.test_clinical_guard_survives_fallback_path) ... ok
+test_content_scan_backstop_holds_clinical_transcript (__main__.T03_ClinicalGuard.test_content_scan_backstop_holds_clinical_transcript) ... ok
+test_content_scan_uses_word_boundaries (__main__.T03_ClinicalGuard.test_content_scan_uses_word_boundaries) ... ok
+test_dry_run_moves_nothing_and_redacts (__main__.T03_ClinicalGuard.test_dry_run_moves_nothing_and_redacts) ... ok
+test_sink_guard_defense_in_depth (__main__.T03_ClinicalGuard.test_sink_guard_defense_in_depth)
+Even if a clinical path reached the sinks directly, they refuse. ... ok
+test_arabic_dropped_by_model_is_retried_then_flagged (__main__.T04_Summarizer.test_arabic_dropped_by_model_is_retried_then_flagged) ... ok
+test_long_transcript_is_chunked (__main__.T04_Summarizer.test_long_transcript_is_chunked) ... ok
+test_malformed_output_is_rejected (__main__.T04_Summarizer.test_malformed_output_is_rejected) ... ok
+test_ollama_down_retries_across_runs_then_transcript_only_note (__main__.T04_Summarizer.test_ollama_down_retries_across_runs_then_transcript_only_note) ... ok
+test_ollama_timeout (__main__.T04_Summarizer.test_ollama_timeout) ... ok
+test_ollama_transient_failure_retries_in_run (__main__.T04_Summarizer.test_ollama_transient_failure_retries_in_run) ... ok
+test_recovers_after_ollama_comes_back (__main__.T04_Summarizer.test_recovers_after_ollama_comes_back) ... ok
+test_think_blocks_and_fences_are_stripped (__main__.T04_Summarizer.test_think_blocks_and_fences_are_stripped) ... ok
+test_ab_mode_runs_both_and_persists_only_primary (__main__.T05_EnginesAndAB.test_ab_mode_runs_both_and_persists_only_primary) ... ok
+test_ab_secondary_failure_is_non_fatal (__main__.T05_EnginesAndAB.test_ab_secondary_failure_is_non_fatal) ... ok
+test_bilingual_tag_routes_to_qwen3 (__main__.T05_EnginesAndAB.test_bilingual_tag_routes_to_qwen3) ... ok
+test_mw_output_flag_mode (__main__.T05_EnginesAndAB.test_mw_output_flag_mode) ... ok
+test_parakeet_engine_value_blocked (__main__.T05_EnginesAndAB.test_parakeet_engine_value_blocked) ... ok
+test_parakeet_is_blocked (__main__.T05_EnginesAndAB.test_parakeet_is_blocked) ... ok
+test_persist_in_base_args_rejected (__main__.T05_EnginesAndAB.test_persist_in_base_args_rejected) ... ok
+test_qwen3_switch (__main__.T05_EnginesAndAB.test_qwen3_switch) ... ok
+test_bad_config_values_rejected (__main__.T06_RuntimeSafety.test_bad_config_values_rejected) ... ok
+test_concurrent_runs_process_each_file_once (__main__.T06_RuntimeSafety.test_concurrent_runs_process_each_file_once) ... ok
+test_doctor (__main__.T06_RuntimeSafety.test_doctor) ... ok
+test_live_lock_prevents_overlap (__main__.T06_RuntimeSafety.test_live_lock_prevents_overlap) ... ok
+test_max_files_per_run (__main__.T06_RuntimeSafety.test_max_files_per_run) ... ok
+test_missing_vault_fails_safe (__main__.T06_RuntimeSafety.test_missing_vault_fails_safe) ... ok
+test_mount_point_resolved_from_mount_table (__main__.T06_RuntimeSafety.test_mount_point_resolved_from_mount_table) ... ok
+test_share_not_mounted_is_a_quiet_noop (__main__.T06_RuntimeSafety.test_share_not_mounted_is_a_quiet_noop) ... ok
+test_stale_lock_is_recovered (__main__.T06_RuntimeSafety.test_stale_lock_is_recovered) ... ok
+test_usb_offload_copies_once_and_respects_clinical (__main__.T06_RuntimeSafety.test_usb_offload_copies_once_and_respects_clinical) ... ok
+test_install_rejects_bad_interval_and_non_macos (__main__.T07_InstallUninstall.test_install_rejects_bad_interval_and_non_macos) ... ok
+test_install_renders_valid_plist_and_bootstraps (__main__.T07_InstallUninstall.test_install_renders_valid_plist_and_bootstraps) ... ok
+test_reinstall_preserves_config_and_honours_interval (__main__.T07_InstallUninstall.test_reinstall_preserves_config_and_honours_interval) ... ok
+test_uninstall_keeps_data_unless_purge (__main__.T07_InstallUninstall.test_uninstall_keeps_data_unless_purge) ... ok
+test_uninstall_refuses_dangerous_paths (__main__.T07_InstallUninstall.test_uninstall_refuses_dangerous_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 25.265s
+
+OK
+
+== End-to-end suite under: GNU bash, version 3.2.57(2)-release (x86_64-unknown-linux-gnu)
+test_bilingual_recording_end_to_end (__main__.T01_HappyPath.test_bilingual_recording_end_to_end) ... ok
+test_duplicate_content_is_not_logged_twice (__main__.T01_HappyPath.test_duplicate_content_is_not_logged_twice) ... ok
+test_file_still_arriving_is_skipped (__main__.T01_HappyPath.test_file_still_arriving_is_skipped) ... ok
+test_ignores_appledouble_partial_and_non_audio (__main__.T01_HappyPath.test_ignores_appledouble_partial_and_non_audio) ... ok
+test_mtime_used_when_filename_has_no_date (__main__.T01_HappyPath.test_mtime_used_when_filename_has_no_date) ... ok
+test_second_recording_appends_and_rerun_is_idempotent (__main__.T01_HappyPath.test_second_recording_appends_and_rerun_is_idempotent) ... ok
+test_both_engines_fail_retry_then_failed_folder (__main__.T02_Fallback.test_both_engines_fail_retry_then_failed_folder) ... ok
+test_fallback_when_mw_binary_missing (__main__.T02_Fallback.test_fallback_when_mw_binary_missing) ... ok
+test_fallback_when_mw_fails (__main__.T02_Fallback.test_fallback_when_mw_fails) ... ok
+test_fallback_when_mw_returns_empty (__main__.T02_Fallback.test_fallback_when_mw_returns_empty) ... ok
+test_fallback_when_mw_times_out (__main__.T02_Fallback.test_fallback_when_mw_times_out) ... ok
+test_classifier_table (__main__.T03_ClinicalGuard.test_classifier_table) ... ok
+test_clinical_files_never_reach_mw_obsidian_or_ugos (__main__.T03_ClinicalGuard.test_clinical_files_never_reach_mw_obsidian_or_ugos) ... ok
+test_clinical_guard_survives_fallback_path (__main__.T03_ClinicalGuard.test_clinical_guard_survives_fallback_path) ... ok
+test_content_scan_backstop_holds_clinical_transcript (__main__.T03_ClinicalGuard.test_content_scan_backstop_holds_clinical_transcript) ... ok
+test_content_scan_uses_word_boundaries (__main__.T03_ClinicalGuard.test_content_scan_uses_word_boundaries) ... ok
+test_dry_run_moves_nothing_and_redacts (__main__.T03_ClinicalGuard.test_dry_run_moves_nothing_and_redacts) ... ok
+test_sink_guard_defense_in_depth (__main__.T03_ClinicalGuard.test_sink_guard_defense_in_depth)
+Even if a clinical path reached the sinks directly, they refuse. ... ok
+test_arabic_dropped_by_model_is_retried_then_flagged (__main__.T04_Summarizer.test_arabic_dropped_by_model_is_retried_then_flagged) ... ok
+test_long_transcript_is_chunked (__main__.T04_Summarizer.test_long_transcript_is_chunked) ... ok
+test_malformed_output_is_rejected (__main__.T04_Summarizer.test_malformed_output_is_rejected) ... ok
+test_ollama_down_retries_across_runs_then_transcript_only_note (__main__.T04_Summarizer.test_ollama_down_retries_across_runs_then_transcript_only_note) ... ok
+test_ollama_timeout (__main__.T04_Summarizer.test_ollama_timeout) ... ok
+test_ollama_transient_failure_retries_in_run (__main__.T04_Summarizer.test_ollama_transient_failure_retries_in_run) ... ok
+test_recovers_after_ollama_comes_back (__main__.T04_Summarizer.test_recovers_after_ollama_comes_back) ... ok
+test_think_blocks_and_fences_are_stripped (__main__.T04_Summarizer.test_think_blocks_and_fences_are_stripped) ... ok
+test_ab_mode_runs_both_and_persists_only_primary (__main__.T05_EnginesAndAB.test_ab_mode_runs_both_and_persists_only_primary) ... ok
+test_ab_secondary_failure_is_non_fatal (__main__.T05_EnginesAndAB.test_ab_secondary_failure_is_non_fatal) ... ok
+test_bilingual_tag_routes_to_qwen3 (__main__.T05_EnginesAndAB.test_bilingual_tag_routes_to_qwen3) ... ok
+test_mw_output_flag_mode (__main__.T05_EnginesAndAB.test_mw_output_flag_mode) ... ok
+test_parakeet_engine_value_blocked (__main__.T05_EnginesAndAB.test_parakeet_engine_value_blocked) ... ok
+test_parakeet_is_blocked (__main__.T05_EnginesAndAB.test_parakeet_is_blocked) ... ok
+test_persist_in_base_args_rejected (__main__.T05_EnginesAndAB.test_persist_in_base_args_rejected) ... ok
+test_qwen3_switch (__main__.T05_EnginesAndAB.test_qwen3_switch) ... ok
+test_bad_config_values_rejected (__main__.T06_RuntimeSafety.test_bad_config_values_rejected) ... ok
+test_concurrent_runs_process_each_file_once (__main__.T06_RuntimeSafety.test_concurrent_runs_process_each_file_once) ... ok
+test_doctor (__main__.T06_RuntimeSafety.test_doctor) ... ok
+test_live_lock_prevents_overlap (__main__.T06_RuntimeSafety.test_live_lock_prevents_overlap) ... ok
+test_max_files_per_run (__main__.T06_RuntimeSafety.test_max_files_per_run) ... ok
+test_missing_vault_fails_safe (__main__.T06_RuntimeSafety.test_missing_vault_fails_safe) ... ok
+test_mount_point_resolved_from_mount_table (__main__.T06_RuntimeSafety.test_mount_point_resolved_from_mount_table) ... ok
+test_share_not_mounted_is_a_quiet_noop (__main__.T06_RuntimeSafety.test_share_not_mounted_is_a_quiet_noop) ... ok
+test_stale_lock_is_recovered (__main__.T06_RuntimeSafety.test_stale_lock_is_recovered) ... ok
+test_usb_offload_copies_once_and_respects_clinical (__main__.T06_RuntimeSafety.test_usb_offload_copies_once_and_respects_clinical) ... ok
+test_install_rejects_bad_interval_and_non_macos (__main__.T07_InstallUninstall.test_install_rejects_bad_interval_and_non_macos) ... ok
+test_install_renders_valid_plist_and_bootstraps (__main__.T07_InstallUninstall.test_install_renders_valid_plist_and_bootstraps) ... ok
+test_reinstall_preserves_config_and_honours_interval (__main__.T07_InstallUninstall.test_reinstall_preserves_config_and_honours_interval) ... ok
+test_uninstall_keeps_data_unless_purge (__main__.T07_InstallUninstall.test_uninstall_keeps_data_unless_purge) ... ok
+test_uninstall_refuses_dangerous_paths (__main__.T07_InstallUninstall.test_uninstall_refuses_dangerous_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 24.414s
+
+OK
+
+ALL CHECKS PASSED

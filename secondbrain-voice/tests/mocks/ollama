@@ -1,0 +1,71 @@
+#!/bin/bash
+# Mock Ollama CLI.
+#   ollama list                -> lists secondbrain-summarizer
+#   ollama create NAME -f FILE -> logs
+#   ollama run MODEL [flags]   -> reads prompt on stdin, emits structured Markdown
+# MOCK_OLLAMA_MODE: ok | fail | fail_once | drop_arabic | think | malformed | hang
+log="${MOCK_LOG_DIR:?}/ollama.calls"
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"$log"
+case "$1" in
+  list)   printf 'NAME                             ID              SIZE      MODIFIED\nsecondbrain-summarizer:latest    abc123          9.3 GB    1 minute ago\n'; exit 0 ;;
+  create) exit 0 ;;
+  pull)   exit 0 ;;
+  run)    ;;
+  *)      echo "mock ollama: unsupported $1" >&2; exit 2 ;;
+esac
+n=$(ls "$MOCK_LOG_DIR"/ollama.prompt.* 2>/dev/null | wc -l | tr -d ' ')
+n=$((n + 1))
+prompt="$MOCK_LOG_DIR/ollama.prompt.$n"
+cat >"$prompt"
+mode="${MOCK_OLLAMA_MODE:-ok}"
+if [ "$mode" = fail_once ]; then
+  if [ ! -f "$MOCK_LOG_DIR/ollama.failed_once" ]; then touch "$MOCK_LOG_DIR/ollama.failed_once"; mode=fail; else mode=ok; fi
+fi
+case "$mode" in
+  fail) echo "Error: could not connect to ollama app, is it running?" >&2; exit 1 ;;
+  hang) exec sleep 30 ;;
+  malformed) echo "Sure! Here is a summary of the conversation."; exit 0 ;;
+esac
+AR="$(printf '[\330-\333][\200-\277]')"
+tx=$(awk '/^<<<TRANSCRIPT/{f=1;next} /^TRANSCRIPT>>>/{f=0} f' "$prompt")
+part=$(sed -n 's/^- Part: //p' "$prompt")
+ar_line=$(printf '%s\n' "$tx" | LC_ALL=C grep "$AR" | head -n 1 | sed -E 's/^(\[[^]]*\] *)?[^:]*: *//')
+spk=$(printf '%s\n' "$tx" | sed -nE 's/^(\[[^]]*\] *)?([A-Z][A-Za-z0-9 ]{0,20}):.*/\2/p' | head -n 1)
+[ -n "$spk" ] || spk="Unattributed"
+if [ "$mode" = think ]; then printf '<think>\nThe user wants a summary. Let me think about Arabic.\n</think>\n'; printf '```markdown\n'; fi
+cat <<MD
+# Title
+Friday halaqa planning$( [ "$part" = "1 of 1" ] || printf " (part %s)" "$part")
+
+## Summary
+The speakers planned the Friday halaqa and logistics.
+MD
+if [ "$mode" != drop_arabic ] && [ -n "$ar_line" ]; then printf 'Key phrase: «%s» (English: gloss)\n' "$ar_line"; fi
+cat <<MD
+
+### Speakers
+- $spk: organiser
+
+### Key Points
+- Start after Maghrib ($spk)
+
+### Decisions
+- Book the hall ($spk)
+
+### Action Items
+- [ ] Book the hall by Wednesday (owner: $spk) (due: Wednesday)
+- [ ] Send invitations to families (owner: Speaker 2) (due: none stated)
+
+### Notable Quotes
+MD
+if [ "$mode" != drop_arabic ] && [ -n "$ar_line" ]; then printf -- '- **Speaker 2:** «%s» (English: gloss)\n' "$ar_line"; else echo "- None"; fi
+cat <<MD
+
+### Open Questions
+- None
+
+### Tags
+#voice-log #halaqa #planning
+MD
+[ "$mode" = think ] && printf '```\n'
+exit 0

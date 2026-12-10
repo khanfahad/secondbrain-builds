@@ -1,0 +1,15 @@
+# SecondBrain summarizer: local Ollama model wrapper.
+# Built by install.sh:  ollama create secondbrain-summarizer -f Modelfile
+#
+# Why a wrapper: `ollama run` can't set num_ctx from the command line, and the
+# default context window silently cuts off long transcripts. Pinning it here
+# keeps a 60–90 minute bilingual recording inside one context.
+#
+# Base model: Qwen3 handles Arabic + English and structured Markdown well.
+# On a 16 GB Mac mini use qwen3:8b. On 32 GB or more, qwen3:14b (default) or qwen3:30b-a3b.
+FROM qwen3:14b
+
+PARAMETER num_ctx 32768
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05

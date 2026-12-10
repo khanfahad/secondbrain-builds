@@ -1,0 +1,2 @@
+#!/bin/bash
+case "${1:-}" in -productVersion) echo 26.1 ;; *) printf 'ProductName:\tmacOS\nProductVersion:\t26.1\n' ;; esac

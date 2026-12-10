@@ -1,0 +1,4 @@
+#!/bin/bash
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"${MOCK_LOG_DIR:?}/launchctl.calls"
+case "$1" in print) exit "${MOCK_LAUNCHCTL_PRINT_RC:-113}" ;; esac
+exit 0

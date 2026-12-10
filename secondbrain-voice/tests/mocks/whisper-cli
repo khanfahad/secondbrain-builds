@@ -1,0 +1,11 @@
+#!/bin/bash
+# Mock whisper.cpp CLI.  MOCK_WHISPER_MODE ok|fail ; MOCK_WHISPER_TRANSCRIPT file
+log="${MOCK_LOG_DIR:?}/whisper-cli.calls"
+{ printf 'CALL'; for a in "$@"; do printf '\x1f%s' "$a"; done; printf '\n'; } >>"$log"
+of=""
+while [ $# -gt 0 ]; do case "$1" in -of) of="$2"; shift ;; esac; shift; done
+[ "${MOCK_WHISPER_MODE:-ok}" = fail ] && { echo "whisper: failed to initialize" >&2; exit 3; }
+[ -n "$of" ] || { echo "no -of" >&2; exit 4; }
+cat "${MOCK_WHISPER_TRANSCRIPT:?}" >"$of.txt"
+echo "whisper_print_timings: total time = 1234 ms" >&2
+exit 0

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  SecondBrain Voice Pipeline: per-user LaunchAgent (GUI session).
+  Rendered by install.sh into ~/Library/LaunchAgents/__LABEL__.plist
+
+  Triggers:
+    StartOnMount   runs whenever ANY volume mounts (the KhanServer SMB share,
+                   or a USB-connected C19 recorder). The script exits fast if
+                   the share isn't mounted.
+    StartInterval  periodic sweep (default 300 s) to catch offloads that land
+                   while the share is already mounted.
+    RunAtLoad      one pass at login / bootstrap.
+  LimitLoadToSessionType=Aqua: load only in a logged-in GUI session. That's
+  where Keychain SMB credentials, Finder auto-mount, MacWhisper Pro and the
+  Ollama menu-bar app are available.
+  launchd never runs two copies of a job at once, and the script also takes a
+  lock, so overlapping triggers are safe.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>__LABEL__</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__SCRIPT__</string>
+    <string>--once</string>
+  </array>
+
+  <key>StartOnMount</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>__INTERVAL__</integer>
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Standard</string>
+  <key>Nice</key>
+  <integer>5</integer>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>ExitTimeOut</key>
+  <integer>60</integer>
+
+  <key>WorkingDirectory</key>
+  <string>__SB_HOME__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>SB_HOME</key>
+    <string>__SB_HOME__</string>
+    <key>SB_CONFIG</key>
+    <string>__SB_HOME__/secondbrain.conf</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/launchd.err.log</string>
+</dict>
+</plist>
