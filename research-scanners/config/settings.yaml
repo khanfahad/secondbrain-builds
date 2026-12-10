@@ -1,0 +1,30 @@
+---
+# Runtime settings. Secrets (Telegram token, allowed user id) live in .env only.
+# Any value here can be overridden by the matching environment variable in .env.
+timezone: "Asia/Qatar"
+
+paths:
+  # RS_STATE_DB / RS_OBSIDIAN_GRANTS_DIR / RS_OBSIDIAN_CFPS_DIR / RS_KANBAN_INBOX_DIR
+  state_db: "state/scanners.db"
+  obsidian_grants_dir: "/Users/khanfahad/Documents/Obsidian/SecondBrain/Research/Grants"
+  obsidian_cfps_dir: "/Users/khanfahad/Documents/Obsidian/SecondBrain/Research/CFPs"
+  kanban_inbox_dir: "/Users/khanfahad/Documents/Obsidian/SecondBrain/kanban-agents/inbox"
+
+http:
+  user_agent: "HBKU-ResearchScanner/1.0 (+academic grant and call-for-papers monitor; polite crawler)"
+  timeout_seconds: 25
+  min_delay_seconds: 3.0
+  max_retries: 2
+  respect_robots_txt: true
+
+ollama:
+  # RS_OLLAMA_URL / RS_OLLAMA_MODEL
+  url: "http://127.0.0.1:11434"
+  model: "secondbrain-summarizer"   # built by secondbrain-voice/install.sh (Qwen3)
+  timeout_seconds: 120
+  max_input_chars: 6000
+
+digest:
+  closing_soon_days: 30
+  min_fit_score_for_telegram: 3
+  max_telegram_cards: 8

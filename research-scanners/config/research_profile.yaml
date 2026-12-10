@@ -1,0 +1,125 @@
+---
+# Research profile used for relevance scoring (Ollama prompt + keyword fallback).
+# Edit freely. Weights are integers; a theme's keywords are matched case-insensitively
+# on whole words/phrases in the fetched title + text.
+owner: "HBKU faculty (College of Islamic Studies, MA Counseling Psychology)"
+summary: >-
+  Clinical and counseling psychologist working on Islamic psychology and
+  Traditional Islamically Integrated Psychotherapy (TIIP), marriage and family
+  therapy, psychometric scale development, and higher education / student
+  belonging in Qatar and the wider MENA region. Applies as PI or co-PI from a
+  Qatar-based university, so calls must accept international or Qatar-based
+  applicants.
+
+themes:
+  - id: islamic_psychology
+    label: "Islamic psychology / TIIP"
+    weight: 5
+    keywords:
+      - islamic psychology
+      - traditional islamically integrated psychotherapy
+      - tiip
+      - muslim mental health
+      - muslims
+      - islam
+      - religion and mental health
+      - religion and spirituality
+      - spiritually integrated
+      - spirituality
+      - religious coping
+      - faith-based
+  - id: clinical_counseling
+    label: "Clinical & counseling psychology"
+    weight: 4
+    keywords:
+      - clinical psychology
+      - counseling psychology
+      - counselling psychology
+      - psychotherapy
+      - mental health
+      - therapy outcomes
+      - psychological intervention
+      - cultural adaptation
+      - help-seeking
+  - id: marriage_family
+    label: "Marriage & family therapy"
+    weight: 4
+    keywords:
+      - marriage
+      - marital
+      - couple
+      - couples
+      - family therapy
+      - family psychology
+      - premarital
+      - parenting
+  - id: psychometrics
+    label: "Psychometric scale development"
+    weight: 3
+    keywords:
+      - psychometric
+      - psychometrics
+      - scale development
+      - measurement invariance
+      - validation study
+      - assessment
+      - instrument development
+  - id: higher_ed_mena
+    label: "Higher education & student belonging (Qatar / MENA)"
+    weight: 3
+    keywords:
+      - higher education
+      - student belonging
+      - sense of belonging
+      - university students
+      - student wellbeing
+      - qatar
+      - gulf
+      - mena
+      - middle east
+      - arab
+  - id: cross_cultural
+    label: "Cultural & cross-cultural psychology"
+    weight: 2
+    keywords:
+      - cross-cultural
+      - cultural psychology
+      - culture
+      - global mental health
+      - indigenous psychology
+      - decolonial
+
+# Eligibility hints. These never decide eligibility on their own: when a source
+# page does not state eligibility, the record says "Verify on source page".
+eligibility:
+  positive:
+    - international applicants
+    - international
+    - non-us institutions
+    - foreign institutions
+    - worldwide
+    - any country
+    - qatar
+    - qatar-based
+  negative:
+    - us citizens only
+    - u.s. citizens only
+    - us institutions only
+    - u.s. institutions only
+    - must be based in the united states
+    - uk-based only
+
+# Items whose title or text matches any exclusion are dropped before scoring.
+exclusions:
+  - animal model
+  - rodent
+  - oncology drug
+  - clinical trial phase iii
+  - k-12 teacher certification
+  - small business innovation research
+  - sbir
+  - sttr
+
+# Keyword fallback: score = 1 + round(4 * min(1, weighted_hits / saturation)).
+keyword_fallback:
+  saturation: 12

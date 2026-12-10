@@ -1,0 +1,21 @@
+{
+  "errorcode": 0,
+  "msg": "MOCK FIXTURE",
+  "data": {
+    "hitCount": 4,
+    "startRecord": 0,
+    "oppHits": [
+      {"id": "900001", "number": "MOCK-26-001", "title": "Mock: Research on Religion, Family and Mental Health in Diverse Communities",
+       "agencyCode": "MOCK", "agencyName": "Mock Federal Agency", "openDate": "11/01/2026", "closeDate": "03/15/2027",
+       "oppStatus": "posted", "docType": "synopsis", "alnist": []},
+      {"id": "900002", "number": "MOCK-26-002", "title": "Mock: Expired Psychology Training Program",
+       "agencyCode": "MOCK", "agencyName": "Mock Federal Agency", "openDate": "06/01/2025", "closeDate": "01/10/2026",
+       "oppStatus": "posted", "docType": "synopsis", "alnist": []},
+      {"id": "900003", "number": "MOCK-26-003", "title": "Mock: Forecasted Higher Education Student Wellbeing Grants",
+       "agencyCode": "MOCK", "agencyName": "Mock Education Agency", "openDate": "", "closeDate": "",
+       "oppStatus": "forecasted", "docType": "forecast", "alnist": []},
+      {"id": "../../evil", "number": "BAD", "title": "Mock: hit with an unsafe id that must be skipped",
+       "agencyName": "Mock", "closeDate": "05/01/2027", "oppStatus": "posted"}
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+# yamllint config for config/*.yaml. Long lines are allowed because publisher and
+# funder URLs (and their verification notes) cannot be wrapped.
+extends: default
+rules:
+  line-length:
+    max: 160
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: true
+  truthy:
+    allowed-values: ["true", "false"]
+  comments:
+    min-spaces-from-content: 1
+  document-start: disable

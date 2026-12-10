@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Research Scanners: monthly journal CFP scan.
+  Runs on the 1st of every month at 09:00 local time. Set the Mac's time zone to
+  Asia/Qatar (System Settings > General > Date & Time) so 09:00 is Doha time.
+  If the Mac is asleep at 09:00, launchd runs the job when it wakes.
+  Rendered by install.sh into ~/Library/LaunchAgents/__LABEL__.plist
+  LimitLoadToSessionType=Aqua: loads only in your logged-in GUI session.
+  The job runs the bundle's own venv Python directly (no /bin/bash), so no
+  Full Disk Access is needed. macOS asks once for access to ~/Documents
+  (the Obsidian vault): click Allow.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>__LABEL__</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>__RS_HOME__/cli.py</string>
+    <string>--home</string>
+    <string>__RS_HOME__</string>
+    <string>cfps</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>Nice</key>
+  <integer>5</integer>
+
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>WorkingDirectory</key>
+  <string>__RS_HOME__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>TZ</key>
+    <string>Asia/Qatar</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>RS_HOME</key>
+    <string>__RS_HOME__</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/cfps.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/cfps.err.log</string>
+</dict>
+</plist>
