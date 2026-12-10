@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  kanban-agents: hourly triage pass (per-user LaunchAgent, GUI session only).
+  Rendered by install.sh into ~/Library/LaunchAgents/__LABEL_PREFIX__.triage.plist
+
+  Runs the venv's Python directly (no /bin/bash, so no Full Disk Access for bash).
+  LimitLoadToSessionType=Aqua: only in your logged-in GUI session, where Ollama,
+  Mail and the Obsidian vault are available. launchd never runs two copies at once.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>__LABEL_PREFIX__.triage</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>-m</string>
+    <string>kanban_core.cli</string>
+    <string>--run-once</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>__INTERVAL__</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>Nice</key>
+  <integer>5</integer>
+  <key>WorkingDirectory</key>
+  <string>__APP_DIR__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONPATH</key>
+    <string>__APP_DIR__</string>
+    <key>KANBAN_ENV_FILE</key>
+    <string>__ENV_FILE__</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/triage.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/triage.err.log</string>
+</dict>
+</plist>
