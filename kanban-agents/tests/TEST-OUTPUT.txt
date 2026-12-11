@@ -1,0 +1,223 @@
+kanban-agents verification run
+date (UTC): 2026-12-10T22:31:29Z
+host: Linux x86_64
+python: Python 3.13.18
+ruff: ruff 0.17.7
+mypy: mypy 2.4.1 (compiled: yes)
+pytest: pytest 9.2.0
+All test data is synthetic. No real clinical, patient or personal data is used.
+
+================================================================
+== ruff lint
+== $ ruff check .
+================================================================
+All checks passed!
+-- RESULT: PASS (ruff lint)
+
+================================================================
+== ruff format check
+== $ ruff format --check .
+================================================================
+69 files already formatted
+-- RESULT: PASS (ruff format check)
+
+================================================================
+== mypy (strict)
+== $ mypy .
+================================================================
+Success: no issues found in 57 source files
+-- RESULT: PASS (mypy (strict))
+
+================================================================
+== pytest unit + end-to-end
+== $ python3 -m pytest -v -p no:cacheprovider tests
+================================================================
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/kvenv/bin/python3
+rootdir: /home/claude/secondbrain-builds/kanban-agents
+configfile: pyproject.toml
+collecting ... collected 127 items
+
+tests/test_agents_and_clients.py::test_prompts_are_versioned_and_match_role_policy[clinical_airgap] PASSED [  0%]
+tests/test_agents_and_clients.py::test_prompts_are_versioned_and_match_role_policy[gatekeeper] PASSED [  1%]
+tests/test_agents_and_clients.py::test_prompts_are_versioned_and_match_role_policy[kanban_comms] PASSED [  2%]
+tests/test_agents_and_clients.py::test_prompts_are_versioned_and_match_role_policy[research_memory] PASSED [  3%]
+tests/test_agents_and_clients.py::test_prompts_are_versioned_and_match_role_policy[synthesize_rules] PASSED [  3%]
+tests/test_agents_and_clients.py::test_only_comms_may_ever_use_the_cloud PASSED [  4%]
+tests/test_agents_and_clients.py::test_prompt_parser_rejects_bad_files PASSED [  5%]
+tests/test_agents_and_clients.py::test_research_links_notes_and_zotero_read_only PASSED [  6%]
+tests/test_agents_and_clients.py::test_research_refuses_uncleared_items_and_cloud_rerankers PASSED [  7%]
+tests/test_agents_and_clients.py::test_comms_tier_comes_from_rule_then_person_then_model PASSED [  7%]
+tests/test_agents_and_clients.py::test_comms_uses_voice_profile_and_drops_risky_drafts PASSED [  8%]
+tests/test_agents_and_clients.py::test_complex_cleared_items_escalate_to_cloud_end_to_end PASSED [  9%]
+tests/test_agents_and_clients.py::test_cloud_off_by_default PASSED       [ 10%]
+tests/test_agents_and_clients.py::test_ollama_client_over_real_http PASSED [ 11%]
+tests/test_agents_and_clients.py::test_ollama_errors_and_url_checks PASSED [ 11%]
+tests/test_agents_and_clients.py::test_cloud_clients_send_keys_only_in_headers PASSED [ 12%]
+tests/test_agents_and_clients.py::test_extract_json_object PASSED        [ 13%]
+tests/test_agents_and_clients.py::test_prompt_files_live_outside_python PASSED [ 14%]
+tests/test_calibration_loop.py::test_approve_files_the_card_and_stages_a_draft_but_never_sends PASSED [ 14%]
+tests/test_calibration_loop.py::test_override_with_preset_reason_logs_and_resets_streak PASSED [ 15%]
+tests/test_calibration_loop.py::test_reject_with_typed_reason PASSED     [ 16%]
+tests/test_calibration_loop.py::test_decision_log_is_append_only PASSED  [ 17%]
+tests/test_calibration_loop.py::test_override_to_synthesis_to_approved_rule_diff PASSED [ 18%]
+tests/test_calibration_loop.py::test_stale_rule_diff_is_refused PASSED   [ 18%]
+tests/test_calibration_loop.py::test_synthesis_evidence_thresholds PASSED [ 19%]
+tests/test_calibration_loop.py::test_rule_graduates_after_threshold_consecutive_approvals PASSED [ 20%]
+tests/test_calibration_loop.py::test_override_mid_streak_resets_progress PASSED [ 21%]
+tests/test_calibration_loop.py::test_handled_rejection_does_not_count_against_the_rule PASSED [ 22%]
+tests/test_calibration_loop.py::test_calibration_mode_zero_is_a_kill_switch PASSED [ 22%]
+tests/test_calibration_loop.py::test_executor_refuses_autonomous_filing_for_an_ungraduated_rule PASSED [ 23%]
+tests/test_calibration_loop.py::test_engine_threshold_is_configurable PASSED [ 24%]
+tests/test_calibration_loop.py::test_board_card_holds_metadata_only PASSED [ 25%]
+tests/test_executor.py::test_valid_token_runs PASSED                     [ 25%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[send_email] PASSED [ 26%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[send_message] PASSED [ 27%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[SEND_EMAIL] PASSED [ 28%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[send_whatsapp] PASSED [ 29%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[forward_email] PASSED [ 29%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[reply_all] PASSED [ 30%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[send] PASSED [ 31%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[sendNow] PASSED [ 32%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[mail_send_now] PASSED [ 33%]
+tests/test_executor.py::test_send_actions_blocked_even_when_validly_signed[post_message] PASSED [ 33%]
+tests/test_executor.py::test_allowlist_has_no_send_action PASSED         [ 34%]
+tests/test_executor.py::test_unknown_action_rejected PASSED              [ 35%]
+tests/test_executor.py::test_unsigned_and_malformed_payloads_rejected PASSED [ 36%]
+tests/test_executor.py::test_tampered_or_foreign_signatures_rejected PASSED [ 37%]
+tests/test_executor.py::test_expired_and_future_tokens_rejected PASSED   [ 37%]
+tests/test_executor.py::test_replay_rejected PASSED                      [ 38%]
+tests/test_executor.py::test_params_must_be_typed_and_match PASSED       [ 39%]
+tests/test_executor.py::test_clinical_refs_are_blocked_from_every_action PASSED [ 40%]
+tests/test_executor.py::test_draft_stub_is_unsent_and_phi_checked PASSED [ 40%]
+tests/test_executor.py::test_unknown_proposal_and_double_decisions PASSED [ 41%]
+tests/test_executor.py::test_audit_log_is_metadata_only PASSED           [ 42%]
+tests/test_executor.py::test_executor_source_imports_no_model_code PASSED [ 43%]
+tests/test_executor.py::test_executor_transitively_loads_no_model_code PASSED [ 44%]
+tests/test_executor.py::test_draft_adapters_have_no_send_capability PASSED [ 44%]
+tests/test_kanban_roundtrip.py::test_render_parse_is_byte_identical[board_crlf.md] PASSED [ 45%]
+tests/test_kanban_roundtrip.py::test_render_parse_is_byte_identical[board_manual_edits.md] PASSED [ 46%]
+tests/test_kanban_roundtrip.py::test_render_parse_is_byte_identical[board_no_frontmatter.md] PASSED [ 47%]
+tests/test_kanban_roundtrip.py::test_render_parse_is_byte_identical[Triage.md] PASSED [ 48%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[] PASSED      [ 48%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[no lanes at all\n] PASSED [ 49%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[---\nkanban-plugin: board\n---\n] PASSED [ 50%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[## urgent] PASSED [ 51%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[## low\n- [ ] a\n  continuation with spaces\n- [ ] b\n] PASSED [ 51%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[---\nunterminated frontmatter\n## urgent\n] PASSED [ 52%]
+tests/test_kanban_roundtrip.py::test_round_trip_edge_cases[text6] PASSED [ 53%]
+tests/test_kanban_roundtrip.py::test_lanes_map_to_tiers PASSED           [ 54%]
+tests/test_kanban_roundtrip.py::test_move_only_touches_the_agent_card PASSED [ 55%]
+tests/test_kanban_roundtrip.py::test_add_card_into_empty_and_missing_lanes PASSED [ 55%]
+tests/test_kanban_roundtrip.py::test_crlf_board_keeps_crlf PASSED        [ 56%]
+tests/test_kanban_roundtrip.py::test_card_text_is_sanitized PASSED       [ 57%]
+tests/test_kanban_roundtrip.py::test_store_creates_board_when_missing PASSED [ 58%]
+tests/test_kanban_roundtrip.py::test_concurrent_obsidian_save_is_not_clobbered PASSED [ 59%]
+tests/test_kanban_roundtrip.py::test_gives_up_rather_than_clobbering_a_file_that_keeps_changing PASSED [ 59%]
+tests/test_kanban_roundtrip.py::test_atomic_write_never_leaves_partial_files PASSED [ 60%]
+tests/test_kanban_roundtrip.py::test_parallel_writers_lose_nothing PASSED [ 61%]
+tests/test_ops.py::test_doctor_reports_ok_on_a_good_setup PASSED         [ 62%]
+tests/test_ops.py::test_doctor_fails_on_dangerous_config PASSED          [ 62%]
+tests/test_ops.py::test_cli_dry_run_writes_and_sends_nothing PASSED      [ 63%]
+tests/test_ops.py::test_cli_run_once_then_nothing_new PASSED             [ 64%]
+tests/test_ops.py::test_cli_init_vault_never_overwrites PASSED           [ 65%]
+tests/test_ops.py::test_cli_requires_one_mode PASSED                     [ 66%]
+tests/test_ops.py::test_settings_from_env_file PASSED                    [ 66%]
+tests/test_ops.py::test_env_example_lists_every_setting PASSED           [ 67%]
+tests/test_ops.py::test_plists_render_and_parse PASSED                   [ 68%]
+tests/test_ops.py::test_plists_pass_xmllint PASSED                       [ 69%]
+tests/test_ops.py::test_plist_render_rejects_bad_input PASSED            [ 70%]
+tests/test_ops.py::test_shell_scripts_parse[install.sh] PASSED           [ 70%]
+tests/test_ops.py::test_shell_scripts_parse[uninstall.sh] PASSED         [ 71%]
+tests/test_ops.py::test_shell_scripts_parse[bin/kanban-agent] PASSED     [ 72%]
+tests/test_ops.py::test_uninstall_guards_every_rm PASSED                 [ 73%]
+tests/test_ops.py::test_install_refuses_non_macos PASSED                 [ 74%]
+tests/test_ops.py::test_repo_has_no_secrets_emails_or_personal_paths PASSED [ 74%]
+tests/test_ops.py::test_synthetic_canary_only_in_tests PASSED            [ 75%]
+tests/test_ops.py::test_gitignore_keeps_env_and_state_out PASSED         [ 76%]
+tests/test_privacy_hard_block.py::test_keyword_clinical_item_never_leaves_the_hold PASSED [ 77%]
+tests/test_privacy_hard_block.py::test_sender_domain_and_tag_detection PASSED [ 77%]
+tests/test_privacy_hard_block.py::test_model_only_detection_is_still_blocked PASSED [ 78%]
+tests/test_privacy_hard_block.py::test_model_cannot_unflag_a_deterministic_hit PASSED [ 79%]
+tests/test_privacy_hard_block.py::test_gatekeeper_down_defers_instead_of_guessing PASSED [ 80%]
+tests/test_privacy_hard_block.py::test_clinical_items_cannot_be_cleared_or_routed PASSED [ 81%]
+tests/test_privacy_hard_block.py::test_router_only_escalates_when_every_gate_is_open PASSED [ 81%]
+tests/test_privacy_hard_block.py::test_router_refuses_a_cloud_model_in_the_local_slot PASSED [ 82%]
+tests/test_privacy_hard_block.py::test_airgap_refuses_when_egress_is_possible PASSED [ 83%]
+tests/test_privacy_hard_block.py::test_egress_flag_in_env_disables_the_clinical_path PASSED [ 84%]
+tests/test_privacy_hard_block.py::test_no_egress_blocks_non_loopback_sockets PASSED [ 85%]
+tests/test_privacy_hard_block.py::test_hold_records_contain_only_codes_not_content PASSED [ 85%]
+tests/test_telegram_bot.py::test_alert_is_metadata_only_with_the_four_buttons PASSED [ 86%]
+tests/test_telegram_bot.py::test_unauthorized_user_is_ignored_completely PASSED [ 87%]
+tests/test_telegram_bot.py::test_forged_or_edited_buttons_do_nothing PASSED [ 88%]
+tests/test_telegram_bot.py::test_codec_limits PASSED                     [ 88%]
+tests/test_telegram_bot.py::test_work_bot_must_be_separate_from_family_bot PASSED [ 89%]
+tests/test_telegram_bot.py::test_client_rejects_bad_tokens_and_never_leaks_them PASSED [ 90%]
+tests/test_telegram_bot.py::test_outbound_guard_blocks_phi_in_any_message PASSED [ 91%]
+tests/test_telegram_bot.py::test_alert_with_phi_in_subject_is_reduced_to_a_ref PASSED [ 92%]
+tests/test_telegram_bot.py::test_view_draft_shows_draft_and_stage_button_but_sends_nothing PASSED [ 92%]
+tests/test_telegram_bot.py::test_poll_loop_tracks_offset_and_survives_bad_updates PASSED [ 93%]
+tests/test_v1_import.py::test_imports_all_four_and_leaves_originals_untouched PASSED [ 94%]
+tests/test_v1_import.py::test_rerun_is_idempotent_and_never_overwrites_without_force PASSED [ 95%]
+tests/test_v1_import.py::test_missing_and_invalid_files PASSED           [ 96%]
+tests/test_v1_import.py::test_dry_run_writes_nothing PASSED              [ 96%]
+tests/test_v1_import.py::test_warns_about_clinical_words_and_missing_headings PASSED [ 97%]
+tests/test_v1_import.py::test_crlf_original_is_recognised_as_unchanged PASSED [ 98%]
+tests/test_v1_import.py::test_default_folder_is_the_documented_one PASSED [ 99%]
+tests/test_v1_import.py::test_cli_and_script_entry_points PASSED         [100%]
+
+============================= 127 passed in 4.10s ==============================
+-- RESULT: PASS (pytest unit + end-to-end)
+
+================================================================
+== render LaunchAgent plists (validated with plistlib)
+== $ python3 scripts/render_plists.py --out /tmp/tmp.XUKxWvkm5Z --python /Users/someone/Library/Application Support/KanbanAgents/venv/bin/python --app-dir /Users/someone/Library/Application Support/KanbanAgents/app --env-file /Users/someone/Library/Application Support/KanbanAgents/app/.env --log-dir /Users/someone/Library/Logs/KanbanAgents
+================================================================
+/tmp/tmp.XUKxWvkm5Z/com.local.kanban-agents.bot.plist
+/tmp/tmp.XUKxWvkm5Z/com.local.kanban-agents.synthesize.plist
+/tmp/tmp.XUKxWvkm5Z/com.local.kanban-agents.triage.plist
+-- RESULT: PASS (render LaunchAgent plists (validated with plistlib))
+
+================================================================
+== xmllint well-formedness: com.local.kanban-agents.bot.plist
+== $ xmllint --noout /tmp/tmp.XUKxWvkm5Z/com.local.kanban-agents.bot.plist
+================================================================
+-- RESULT: PASS (xmllint well-formedness: com.local.kanban-agents.bot.plist)
+
+================================================================
+== xmllint well-formedness: com.local.kanban-agents.synthesize.plist
+== $ xmllint --noout /tmp/tmp.XUKxWvkm5Z/com.local.kanban-agents.synthesize.plist
+================================================================
+-- RESULT: PASS (xmllint well-formedness: com.local.kanban-agents.synthesize.plist)
+
+================================================================
+== xmllint well-formedness: com.local.kanban-agents.triage.plist
+== $ xmllint --noout /tmp/tmp.XUKxWvkm5Z/com.local.kanban-agents.triage.plist
+================================================================
+-- RESULT: PASS (xmllint well-formedness: com.local.kanban-agents.triage.plist)
+
+-- NOT RUN: plutil -lint and launchctl bootstrap are macOS-only and do not
+   exist on this Linux VM. install.sh runs plutil -lint on the Mac
+   before loading anything. See docs/DAY1-SETUP.md for the on-Mac checks.
+
+================================================================
+== bash -n install.sh
+== $ bash -n install.sh
+================================================================
+-- RESULT: PASS (bash -n install.sh)
+
+================================================================
+== bash -n uninstall.sh
+== $ bash -n uninstall.sh
+================================================================
+-- RESULT: PASS (bash -n uninstall.sh)
+
+================================================================
+== bash -n tests/run_checks.sh
+== $ bash -n tests/run_checks.sh
+================================================================
+-- RESULT: PASS (bash -n tests/run_checks.sh)
+
+================================================================
+== OVERALL: ALL CHECKS PASSED
+================================================================

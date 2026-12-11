@@ -1,0 +1,8 @@
+#!/bin/bash
+# Wrapper so `kanban-agent ...` works from a shell after install.sh.
+set -euo pipefail
+APP_HOME="${KA_HOME:-$HOME/Library/Application Support/KanbanAgents}"
+export KANBAN_ENV_FILE="${KANBAN_ENV_FILE:-$APP_HOME/.env}"
+export PYTHONPATH="$APP_HOME/app${PYTHONPATH:+:$PYTHONPATH}"
+cd "$APP_HOME/app"
+exec "$APP_HOME/venv/bin/python" -m kanban_core.cli "$@"

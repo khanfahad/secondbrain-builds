@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  kanban-agents: weekly rule synthesis. Proposes a priority-rules.md diff and sends
+  it to Telegram for approval; it never applies changes by itself.
+  Default: Sunday 18:00 local time (Weekday 0 = Sunday).
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>__LABEL_PREFIX__.synthesize</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>-m</string>
+    <string>kanban_core.cli</string>
+    <string>--synthesize-rules</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>__SYNTH_WEEKDAY__</integer>
+    <key>Hour</key>
+    <integer>__SYNTH_HOUR__</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>WorkingDirectory</key>
+  <string>__APP_DIR__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONPATH</key>
+    <string>__APP_DIR__</string>
+    <key>KANBAN_ENV_FILE</key>
+    <string>__ENV_FILE__</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/synthesize.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/synthesize.err.log</string>
+</dict>
+</plist>
