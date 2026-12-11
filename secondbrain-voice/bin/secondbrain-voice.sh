@@ -607,7 +607,7 @@ ab_test() { # audio primary_engine primary_transcript sha
 
 content_is_clinical() { # transcript
   [ "$CLINICAL_CONTENT_SCAN" = 1 ] || return 1
-  grep -Eiqw -- "$CLINICAL_CONTENT_PATTERNS" "$1"
+  LC_ALL="$SB_TOOL_LOCALE" LANG="$SB_TOOL_LOCALE" grep -Eiqw -- "$CLINICAL_CONTENT_PATTERNS" "$1"
 }
 
 # ----------------------------------------------------------------------------
