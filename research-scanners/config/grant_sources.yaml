@@ -1,0 +1,186 @@
+---
+# Grant sources for `research-scanner grants`.
+#
+# Every entry has:
+#   id        unique, used in SQLite source health + Telegram footers
+#   name      shown in digests (becomes record.source_name)
+#   type      grants_gov_api | rss | html_page | html_list | html_table
+#   enabled   false = skipped by scans (still listed by --doctor as "disabled")
+#   url       the page/feed/API that is fetched. Records only ever carry URLs
+#             that came from this page (links found on it) or this URL itself.
+#   verified  how the URL was checked when the bundle was built (2026-12-10):
+#             fetched = page content was read; search = URL returned by a web
+#             search for the official site; no = not checked (see comment).
+#             Run `research-scanner --doctor` from Qatar to confirm them all.
+#
+# html_page   one record for the page (a standing programme page). Title is
+#             `title` below; deadline is read from the page text when it states
+#             one, otherwise "Verify on source page".
+# html_list   one record per item_selector match (title/link/deadline selectors).
+# html_table  one record per table row (title_col / deadline_col).
+
+defaults:
+  timeout_seconds: 25
+  min_delay_seconds: 3.0       # polite per-host delay between requests
+  closing_soon_days: 30
+
+sources:
+  # ---------------------------------------------------------------- Qatar
+  - id: qrdi_national_research_program
+    name: "QRDI Council (formerly QNRF): National Research Program"
+    type: html_page
+    enabled: true
+    url: "https://qrdi.org.qa/en-US/Scientific-Research/National-Research-Program"
+    verified: fetched
+    title: "QRDI National Research Program (National Research Grant / Bi-lateral Research Grants)"
+    tags: [qatar, national]
+
+  - id: qrdi_scientific_research
+    name: "QRDI Council: Scientific Research programmes"
+    type: html_list
+    enabled: true
+    url: "https://qrdi.org.qa/en-US/Scientific-Research"
+    verified: search
+    item_selector: "a[href*='/Scientific-Research/']"
+    tags: [qatar]
+
+  - id: hbku_thematic_research_grant
+    name: "HBKU Thematic Research Grant Program"
+    type: html_page
+    enabled: true
+    url: "https://hbku.edu.qa/en/node/17258"
+    verified: search
+    title: "HBKU Thematic Research Grant Program"
+    tags: [qatar, hbku, internal]
+
+  - id: qfi_research_calls
+    name: "Qatar Foundation International (QF member): call for research proposals"
+    type: html_page
+    enabled: true
+    url: "https://www.qfi.org/news/call-for-research-proposals-2025/"
+    verified: search
+    title: "QFI Call for Research Proposals: Research in Primary and Secondary Schools"
+    tags: [qatar-foundation]
+
+  # verify: no Qatar Foundation (qf.org.qa) research-funding page was found from the
+  # build environment. Paste the QF page you use, set enabled: true, then run --doctor.
+  - id: qatar_foundation_research
+    name: "Qatar Foundation: research funding"
+    type: html_list
+    enabled: false
+    url: "https://www.qf.org.qa/REPLACE-WITH-QF-RESEARCH-FUNDING-PAGE"
+    verified: "no"
+    item_selector: "a"
+    tags: [qatar-foundation]
+
+  # Template for internal HBKU Sponsored Research Office (SRO) links. These are
+  # usually behind HBKU sign-in, so copy the public or intranet URL you can open
+  # from campus/VPN, set enabled: true, and run --doctor from the Mac mini.
+  - id: hbku_sro_template
+    name: "HBKU Sponsored Research Office"
+    type: html_list
+    enabled: false
+    url: "https://REPLACE-WITH-HBKU-SRO-FUNDING-PAGE"
+    verified: "no"
+    item_selector: "article, li"
+    title_selector: "a"
+    link_selector: "a"
+    deadline_selector: ".deadline, time"
+    tags: [qatar, hbku, internal]
+
+  # ---------------------------------------------------------- International
+  - id: grants_gov
+    name: "Grants.gov (US federal) search2 API"
+    type: grants_gov_api
+    enabled: true
+    url: "https://api.grants.gov/v1/api/search2"
+    verified: fetched        # API documentation page read; endpoint not called from build VM
+    public_detail_url: "https://www.grants.gov/search-results-detail/{id}"
+    opp_statuses: "posted|forecasted"
+    # International-eligibility filter: 99 = Unrestricted, 25 = Others (see
+    # "Additional Information on Eligibility"). Foreign-institution eligibility is
+    # stated only in the full announcement, so every record also says
+    # "Verify on source page" for eligibility.
+    eligibilities: "99|25"
+    rows: 25
+    keywords:
+      - psychology
+      - mental health
+      - religion
+      - family
+      - higher education
+    tags: [international, us-federal]
+
+  - id: templeton_apply
+    name: "John Templeton Foundation: Online Funding Inquiry"
+    type: html_page
+    enabled: true
+    url: "https://www.templeton.org/grants/apply-for-grant"
+    verified: fetched
+    title: "John Templeton Foundation Online Funding Inquiry (OFI)"
+    tags: [international, religion]
+
+  - id: templeton_calendar
+    name: "John Templeton Foundation: Grant Calendar"
+    type: html_page
+    enabled: true
+    url: "https://templeton.org/grants/grant-calendar"
+    verified: search
+    title: "John Templeton Foundation Grant Calendar (OFI deadlines)"
+    tags: [international, religion]
+
+  - id: spencer_large
+    name: "Spencer Foundation: Large Research Grants on Education"
+    type: html_page
+    enabled: true
+    url: "https://spencer.org/grant_types/large-research-grant"
+    verified: search
+    title: "Spencer Foundation Large Research Grants on Education"
+    tags: [international, education]
+
+  - id: spencer_small
+    name: "Spencer Foundation: Small Research Grants on Education"
+    type: html_page
+    enabled: true
+    url: "https://www.spencer.org/small-research-grants"
+    verified: search
+    title: "Spencer Foundation Small Research Grants on Education"
+    tags: [international, education]
+
+  - id: apa_awards
+    name: "APA Scholarships, Grants and Awards"
+    type: html_list
+    enabled: true
+    url: "https://www.apa.org/about/awards"
+    verified: search
+    item_selector: "a[href*='/about/awards/']"
+    tags: [psychology, apa]
+
+  - id: wellcome_deadlines
+    name: "Wellcome: funding scheme application deadlines"
+    type: html_table
+    enabled: true
+    url: "https://wellcome.org/grant-funding/guidance/scheme-application-deadlines"
+    verified: fetched
+    row_selector: "table tr"
+    title_col: 0
+    deadline_col: 2
+    tags: [international, health]
+
+  - id: wellcome_discovery
+    name: "Wellcome Discovery Awards"
+    type: html_page
+    enabled: true
+    url: "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards"
+    verified: search
+    title: "Wellcome Discovery Awards"
+    tags: [international, health]
+
+  # Template for any funder RSS/Atom feed (none verified from the build VM).
+  - id: rss_template
+    name: "Example funder RSS feed"
+    type: rss
+    enabled: false
+    url: "https://REPLACE-WITH-FUNDER-FEED.xml"
+    verified: "no"
+    tags: [template]

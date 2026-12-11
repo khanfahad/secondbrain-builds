@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Mock Funder Feed (MOCK FIXTURE)</title><link>https://example.org/mock/feed</link>
+<item><title>Mock: Call for proposals on marriage and family wellbeing</title><link>https://example.org/mock/feed/family-call</link>
+<description>Applications due June 1, 2027. International applicants are eligible.</description></item>
+<item><title>Mock: Old call</title><link>https://example.org/mock/feed/old</link>
+<description>Applications due June 1, 2025.</description></item>
+</channel></rss>

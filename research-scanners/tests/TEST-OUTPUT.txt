@@ -1,0 +1,201 @@
+Research Scanners: full check run
+Date (UTC): 2026-12-10T22:23:08Z
+Python: Python 3.12.3
+Platform: Linux x86_64
+Network: none used. Every HTTP call in the tests is served by httpx.MockTransport
+from the MOCK fixtures in tests/fixtures/.
+
+==================================================================
+$ pytest -v (unit + end-to-end)
+==================================================================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/venv312/bin/python
+rootdir: /home/claude/secondbrain-builds/research-scanners
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 111 items
+
+tests/test_cfps.py::test_apa_adapter_picks_only_the_matching_journal PASSED [  0%]
+tests/test_cfps.py::test_apa_adapter_family_journal_earliest_future_deadline PASSED [  1%]
+tests/test_cfps.py::test_apa_journal_absent_returns_empty_not_error PASSED [  2%]
+tests/test_cfps.py::test_apa_structure_change_is_reported PASSED         [  3%]
+tests/test_cfps.py::test_publisher_adapters[tandf-tandf_special_issues.html-muslim-mental-health-gulf-deadline0-0] PASSED [  4%]
+tests/test_cfps.py::test_publisher_adapters[springer-springer_collections.html-abc123-deadline1-1] PASSED [  5%]
+tests/test_cfps.py::test_publisher_adapters[wiley-wiley_cfp.html-cultural-couple-therapy-deadline2-0] PASSED [  6%]
+tests/test_cfps.py::test_publisher_adapters[sage-sage_home.html-call-for-papers-measurement-deadline3-0] PASSED [  7%]
+tests/test_cfps.py::test_publisher_adapters[elsevier-elsevier_cfp.html-special-issue/10ABC-deadline4-0] PASSED [  8%]
+tests/test_cfps.py::test_tandf_titles_come_from_heading_not_link_label PASSED [  9%]
+tests/test_cfps.py::test_http_failures_become_health_entries[res0-blocked] PASSED [  9%]
+tests/test_cfps.py::test_http_failures_become_health_entries[res1-rate-limited] PASSED [ 10%]
+tests/test_cfps.py::test_http_failures_become_health_entries[res2-not found] PASSED [ 11%]
+tests/test_cfps.py::test_http_failures_become_health_entries[res3-robots] PASSED [ 12%]
+tests/test_cfps.py::test_malformed_and_unknown_adapter PASSED            [ 13%]
+tests/test_cfps.py::test_rss_adapter_filters_to_calls PASSED             [ 14%]
+tests/test_config_and_deploy.py::test_journals_twenty_unique_and_all_publishers PASSED [ 15%]
+tests/test_config_and_deploy.py::test_grant_sources_cover_spec_and_templates_are_disabled PASSED [ 16%]
+tests/test_config_and_deploy.py::test_profile_themes PASSED              [ 17%]
+tests/test_config_and_deploy.py::test_no_secrets_committed PASSED        [ 18%]
+tests/test_config_and_deploy.py::test_launchd_templates_render_to_valid_plists[com.khanfahad.research-scanner.bot.plist.template] PASSED [ 18%]
+tests/test_config_and_deploy.py::test_launchd_templates_render_to_valid_plists[com.khanfahad.research-scanner.cfps.plist.template] PASSED [ 19%]
+tests/test_config_and_deploy.py::test_launchd_templates_render_to_valid_plists[com.khanfahad.research-scanner.grants-weekly.plist.template] PASSED [ 20%]
+tests/test_config_and_deploy.py::test_raw_templates_are_well_formed_xml PASSED [ 21%]
+tests/test_config_and_deploy.py::test_shell_scripts_parse_and_are_executable[install.sh] PASSED [ 22%]
+tests/test_config_and_deploy.py::test_shell_scripts_parse_and_are_executable[uninstall.sh] PASSED [ 23%]
+tests/test_dates.py::test_parse_date_string[March 15, 2027-expected0] PASSED [ 24%]
+tests/test_dates.py::test_parse_date_string[15 March 2027-expected1] PASSED [ 25%]
+tests/test_dates.py::test_parse_date_string[Sept 3, 2027-expected2] PASSED [ 26%]
+tests/test_dates.py::test_parse_date_string[2027-01-31-expected3] PASSED [ 27%]
+tests/test_dates.py::test_parse_date_string[03/15/2027-expected4] PASSED [ 27%]
+tests/test_dates.py::test_parse_date_string[1st February 2027-expected5] PASSED [ 28%]
+tests/test_dates.py::test_parse_date_string[May 2027-None] PASSED        [ 29%]
+tests/test_dates.py::test_parse_date_string[soon-None] PASSED            [ 30%]
+tests/test_dates.py::test_extract_deadline_keyword_then_date PASSED      [ 31%]
+tests/test_dates.py::test_extract_deadline_apa_style_date_then_keyword_picks_earliest_future PASSED [ 32%]
+tests/test_dates.py::test_extract_deadline_all_past_returns_latest_past PASSED [ 33%]
+tests/test_dates.py::test_extract_deadline_rolling_and_missing PASSED    [ 34%]
+tests/test_dates.py::test_deadline_from_field PASSED                     [ 35%]
+tests/test_dates.py::test_doha_day_boundary_and_utc_iso PASSED           [ 36%]
+tests/test_dates.py::test_expiry_helpers PASSED                          [ 36%]
+tests/test_e2e.py::test_grants_end_to_end PASSED                         [ 37%]
+tests/test_e2e.py::test_grants_second_run_dedupes_then_closing_soon_alerts_once PASSED [ 38%]
+tests/test_e2e.py::test_dismissed_item_never_returns PASSED              [ 39%]
+tests/test_e2e.py::test_topic_scan_from_the_bot_writes_topic_digest PASSED [ 40%]
+tests/test_e2e.py::test_cfps_end_to_end PASSED                           [ 41%]
+tests/test_e2e.py::test_ollama_offline_uses_keyword_fallback PASSED      [ 42%]
+tests/test_e2e.py::test_dry_run_writes_nothing PASSED                    [ 43%]
+tests/test_e2e.py::test_doctor_offline_and_online PASSED                 [ 44%]
+tests/test_e2e.py::test_doctor_fails_without_secrets PASSED              [ 45%]
+tests/test_e2e.py::test_bad_config_exit_code PASSED                      [ 45%]
+tests/test_e2e.py::test_kind_enum_roundtrip PASSED                       [ 46%]
+tests/test_grants.py::test_grants_gov_api_records_are_verified_fields_only PASSED [ 47%]
+tests/test_grants.py::test_grants_gov_topic_overrides_keywords PASSED    [ 48%]
+tests/test_grants.py::test_grants_gov_bad_json_and_http_errors_do_not_raise PASSED [ 49%]
+tests/test_grants.py::test_html_page_extracts_deadline_and_eligibility_sentence PASSED [ 50%]
+tests/test_grants.py::test_html_page_without_deadline_says_verify PASSED [ 51%]
+tests/test_grants.py::test_html_table_and_list_and_rss PASSED            [ 52%]
+tests/test_grants.py::test_resilience_403_404_malformed_and_structure_change PASSED [ 53%]
+tests/test_grants.py::test_finalize_drops_expired_and_excluded_and_sets_status PASSED [ 54%]
+tests/test_http.py::test_user_agent_and_success PASSED                   [ 54%]
+tests/test_http.py::test_blocked_and_missing_are_classified_not_raised PASSED [ 55%]
+tests/test_http.py::test_robots_txt_disallow_is_respected PASSED         [ 56%]
+tests/test_http.py::test_retries_5xx_then_succeeds PASSED                [ 57%]
+tests/test_http.py::test_network_error_and_timeout_become_errors PASSED  [ 58%]
+tests/test_http.py::test_invalid_url_is_rejected PASSED                  [ 59%]
+tests/test_http.py::test_per_host_throttle_sleeps_between_hits PASSED    [ 60%]
+tests/test_outputs.py::test_digest_filenames_use_doha_date PASSED        [ 61%]
+tests/test_outputs.py::test_render_digest_frontmatter_sections_and_footer PASSED [ 62%]
+tests/test_outputs.py::test_cfp_digest_and_clean_footer PASSED           [ 63%]
+tests/test_outputs.py::test_empty_digest_says_so PASSED                  [ 63%]
+tests/test_outputs.py::test_kanban_handoff_json_and_markdown PASSED      [ 64%]
+tests/test_outputs.py::test_bookmark_is_idempotent PASSED                [ 65%]
+tests/test_scoring.py::test_verified_record_is_frozen PASSED             [ 66%]
+tests/test_scoring.py::test_sanitize_llm_output_only_keeps_score_and_summary PASSED [ 67%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[not json] PASSED [ 68%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[None] PASSED [ 69%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[raw2] PASSED [ 70%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[raw3] PASSED [ 71%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[raw4] PASSED [ 72%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[raw5] PASSED [ 72%]
+tests/test_scoring.py::test_sanitize_llm_output_rejects_garbage[raw6] PASSED [ 73%]
+tests/test_scoring.py::test_sanitize_summary_scrubs_money_and_dates PASSED [ 74%]
+tests/test_scoring.py::test_anti_hallucination_llm_cannot_touch_verified_fields PASSED [ 75%]
+tests/test_scoring.py::test_prompt_contains_only_fetched_text_and_rules PASSED [ 76%]
+tests/test_scoring.py::test_ollama_offline_falls_back_to_keywords PASSED [ 77%]
+tests/test_scoring.py::test_ollama_model_missing_or_bad_reply_falls_back_per_item PASSED [ 78%]
+tests/test_scoring.py::test_keyword_scorer_ranks_relevant_above_irrelevant PASSED [ 79%]
+tests/test_scoring.py::test_exclusions_and_topic_filter PASSED           [ 80%]
+tests/test_scoring.py::test_sanitize_summary_never_leaks_amounts_or_links[Awards of $250,000. Next.] PASSED [ 81%]
+tests/test_scoring.py::test_sanitize_summary_never_leaks_amounts_or_links[Up to QAR 500,000 for 3 years.] PASSED [ 81%]
+tests/test_scoring.py::test_sanitize_summary_never_leaks_amounts_or_links[2.5 million dollars total.] PASSED [ 82%]
+tests/test_scoring.py::test_sanitize_summary_never_leaks_amounts_or_links[Read https://evil.example.com/x. Next.] PASSED [ 83%]
+tests/test_scoring.py::test_sanitize_summary_never_leaks_amounts_or_links[Visit www.evil.example.com now.] PASSED [ 84%]
+tests/test_state.py::test_upsert_seen_and_closing_alert_is_sticky PASSED [ 85%]
+tests/test_state.py::test_actions_and_source_health PASSED               [ 86%]
+tests/test_state.py::test_wal_and_reopen PASSED                          [ 87%]
+tests/test_telegram.py::test_commands_from_allowlisted_user PASSED       [ 88%]
+tests/test_telegram.py::test_topic_is_length_limited_and_escaped PASSED  [ 89%]
+tests/test_telegram.py::test_strangers_and_groups_are_ignored PASSED     [ 90%]
+tests/test_telegram.py::test_kanban_high_and_moderate_callbacks_write_handoffs PASSED [ 90%]
+tests/test_telegram.py::test_bookmark_and_dismiss_callbacks PASSED       [ 91%]
+tests/test_telegram.py::test_callback_from_stranger_changes_nothing PASSED [ 92%]
+tests/test_telegram.py::test_bad_callback_data_rejected[kh:../../etc] PASSED [ 93%]
+tests/test_telegram.py::test_bad_callback_data_rejected[zz:0123456789abcdef] PASSED [ 94%]
+tests/test_telegram.py::test_bad_callback_data_rejected[kh:0123456789ABCDEF] PASSED [ 95%]
+tests/test_telegram.py::test_bad_callback_data_rejected[] PASSED         [ 96%]
+tests/test_telegram.py::test_unknown_item_and_noop PASSED                [ 97%]
+tests/test_telegram.py::test_cards_buttons_and_send_digest PASSED        [ 98%]
+tests/test_telegram.py::test_client_errors_never_leak_token PASSED       [ 99%]
+tests/test_telegram.py::test_serve_forever_processes_updates_then_stops PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+cli.py                   293     44    85%   95, 159, 173-174, 209, 215, 236-238, 244, 258-260, 274-275, 285, 299-300, 321-325, 327, 377, 438-439, 469-474, 481, 489-490, 507-516, 520
+core/__init__.py           0      0   100%
+core/config.py           127     11    91%   40, 73, 77, 86-87, 166, 185, 196, 198, 207, 209
+core/dates.py             68      1    99%   54
+core/http.py             106      5    95%   46-48, 116-117
+core/models.py            63      0   100%
+core/scoring.py          147     10    93%   69, 115, 153, 156-157, 194-195, 200-201, 231
+core/state.py             79      2    97%   241-242
+outputs/__init__.py        0      0   100%
+outputs/kanban.py         30      0   100%
+outputs/obsidian.py       78      1    99%   141
+outputs/telegram.py      188     10    95%   99, 284-285, 295-299, 304-305
+scanners/__init__.py       0      0   100%
+scanners/cfps.py         124      9    93%   76-78, 137, 158, 197-199, 222
+scanners/common.py       156      9    94%   51, 66, 71, 74, 78, 100, 162, 171, 220
+scanners/grants.py       149     17    89%   85, 90, 117, 123, 156-157, 159, 163, 169-171, 174, 192, 196, 199, 214-215
+----------------------------------------------------
+TOTAL                   1608    119    93%
+============================= 111 passed in 3.43s ==============================
+[exit 0]
+
+==================================================================
+$ ruff check .
+==================================================================
+All checks passed!
+[exit 0]
+
+==================================================================
+$ ruff format --check .
+==================================================================
+32 files already formatted
+[exit 0]
+
+==================================================================
+$ mypy (strict: cli.py core scanners outputs)
+==================================================================
+Success: no issues found in 16 source files
+[exit 0]
+
+==================================================================
+$ mypy tests (check-untyped-defs)
+==================================================================
+Success: no issues found in 12 source files
+[exit 0]
+
+==================================================================
+$ yamllint -c .yamllint config/*.yaml
+==================================================================
+[exit 0]
+
+==================================================================
+$ xmllint --noout launchd/*.plist.template
+==================================================================
+[exit 0]
+
+==================================================================
+$ bash -n install.sh uninstall.sh tests/run_checks.sh
+==================================================================
+[exit 0]
+
+==================================================================
+$ shellcheck -S warning install.sh uninstall.sh tests/run_checks.sh
+==================================================================
+[exit 0]
+
+ALL CHECKS PASSED

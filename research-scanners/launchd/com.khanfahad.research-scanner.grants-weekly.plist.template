@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Research Scanners: OPTIONAL weekly grant digest (enable with the install.sh option with-weekly-grants).
+  Runs every Sunday at 08:30 local time (start of the Qatar work week).
+  Rendered by install.sh into ~/Library/LaunchAgents/__LABEL__.plist
+  LimitLoadToSessionType=Aqua: loads only in your logged-in GUI session.
+  The job runs the bundle's own venv Python directly (no /bin/bash), so no
+  Full Disk Access is needed. macOS asks once for access to ~/Documents
+  (the Obsidian vault): click Allow.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>__LABEL__</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>__RS_HOME__/cli.py</string>
+    <string>--home</string>
+    <string>__RS_HOME__</string>
+    <string>grants</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>Nice</key>
+  <integer>5</integer>
+
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>WorkingDirectory</key>
+  <string>__RS_HOME__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>TZ</key>
+    <string>Asia/Qatar</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>RS_HOME</key>
+    <string>__RS_HOME__</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/grants-weekly.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/grants-weekly.err.log</string>
+</dict>
+</plist>

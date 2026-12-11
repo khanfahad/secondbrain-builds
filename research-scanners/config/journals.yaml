@@ -1,0 +1,161 @@
+---
+# Journals for the monthly CFP / special-issue scan (`research-scanner cfps`).
+#
+#   adapter   apa | tandf | springer | wiley | sage | elsevier | generic | rss
+#   url       official Call-for-Papers / Special-Issue listing (or RSS feed)
+#   match     (apa only) journal name as it appears as a heading on APA's shared
+#             calls-for-papers page; matching ignores case and ®/™ marks
+#   verified  fetched | search | pattern | no   (checked 2026-12-10 from the build VM)
+#             fetched = page content read
+#             search  = this exact URL was returned by a web search
+#             pattern = the publisher's URL pattern was confirmed on another
+#                       journal; this journal's page was not reachable
+#             no      = not checked
+#
+# Publisher sites (T&F, Wiley, Springer, SAGE, Elsevier) refused automated
+# fetches from the build VM. Run `research-scanner --doctor` from Qatar; any
+# 403/429 or robots.txt refusal is recorded and shown in the digest's
+# "Sources Needing Check" footer instead of failing the run.
+#
+# To add a journal: copy an entry, give it a unique id, pick the adapter for the
+# publisher (or `generic`), paste the official CFP page URL, run --doctor.
+
+journals:
+  # ------------------------------------------------------------------- APA (7)
+  - id: amp
+    name: "American Psychologist"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "American Psychologist"
+    verified: fetched
+  - id: ccp
+    name: "Journal of Consulting and Clinical Psychology"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "Journal of Consulting and Clinical Psychology"
+    verified: fetched
+  - id: cou
+    name: "Journal of Counseling Psychology"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "Journal of Counseling Psychology"
+    verified: fetched
+  - id: rel
+    name: "Psychology of Religion and Spirituality"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "Psychology of Religion and Spirituality"
+    verified: fetched
+  - id: scp
+    name: "Spirituality in Clinical Practice"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "Spirituality in Clinical Practice"
+    verified: fetched
+  - id: fam
+    name: "Journal of Family Psychology"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "Journal of Family Psychology"
+    verified: fetched
+  - id: cdp
+    name: "Cultural Diversity and Ethnic Minority Psychology"
+    publisher: APA
+    adapter: apa
+    url: "https://www.apa.org/pubs/journals/resources/calls-for-papers"
+    match: "Cultural Diversity and Ethnic Minority Psychology"
+    verified: fetched
+
+  # ------------------------------------------------------ Taylor & Francis (3)
+  - id: cmhr
+    name: "Mental Health, Religion & Culture"
+    publisher: "Taylor & Francis"
+    adapter: tandf
+    url: "https://www.tandfonline.com/journals/cmhr20/special-issues"
+    verified: search   # same path returned on T&F's informahealthcare.com mirror
+  - id: hjpr
+    name: "The International Journal for the Psychology of Religion"
+    publisher: "Taylor & Francis"
+    adapter: tandf
+    url: "https://www.tandfonline.com/journals/hjpr20/special-issues"
+    verified: pattern  # journal code hjpr20 confirmed by search
+  - id: ccpq
+    name: "Counselling Psychology Quarterly"
+    publisher: "Taylor & Francis"
+    adapter: tandf
+    url: "https://www.tandfonline.com/journals/ccpq20/special-issues"
+    verified: "no"     # verify: journal code ccpq20 not confirmed from build environment
+
+  # ----------------------------------------------------------------- Wiley (3)
+  - id: jmft
+    name: "Journal of Marital and Family Therapy"
+    publisher: Wiley
+    adapter: wiley
+    url: "https://onlinelibrary.wiley.com/page/journal/17520606/homepage/call-for-papers"
+    verified: "no"     # verify: not reachable from build environment (ISSN 1752-0606)
+  - id: famp
+    name: "Family Process"
+    publisher: Wiley
+    adapter: wiley
+    url: "https://onlinelibrary.wiley.com/page/journal/15455300/homepage/virtualissues"
+    verified: pattern  # special-issues path seen via a proxied copy of this page
+  - id: jclp
+    name: "Journal of Clinical Psychology"
+    publisher: Wiley
+    adapter: wiley
+    url: "https://onlinelibrary.wiley.com/page/journal/10974679/homepage/call-for-papers"
+    verified: "no"     # verify: not reachable from build environment (ISSN 1097-4679)
+
+  # -------------------------------------------------------------- Springer (2)
+  - id: jorh
+    name: "Journal of Religion and Health"
+    publisher: Springer
+    adapter: springer
+    url: "https://link.springer.com/journal/10943/collections"
+    verified: pattern  # /collections confirmed as "Collections and calls for papers" on journal 11231
+  - id: cft
+    name: "Contemporary Family Therapy"
+    publisher: Springer
+    adapter: springer
+    url: "https://link.springer.com/journal/10591/collections"
+    verified: "no"     # verify: journal id 10591 not confirmed from build environment
+
+  # ------------------------------------------------------------------ SAGE (3)
+  - id: jcc
+    name: "Journal of Cross-Cultural Psychology"
+    publisher: SAGE
+    adapter: sage
+    url: "https://journals.sagepub.com/page/jcc/call-for-papers"
+    verified: "no"     # verify: SAGE CFP page names vary by journal (journal code JCC confirmed)
+  - id: tps
+    name: "Transcultural Psychiatry"
+    publisher: SAGE
+    adapter: sage
+    url: "https://journals.sagepub.com/home/tps"
+    verified: search   # journal home page; SAGE has no single CFP path for this title
+  - id: asm
+    name: "Assessment"
+    publisher: SAGE
+    adapter: sage
+    url: "https://journals.sagepub.com/home/asm"
+    verified: "no"     # verify: journal code asm not confirmed from build environment
+
+  # -------------------------------------------------------------- Elsevier (2)
+  - id: cpr
+    name: "Clinical Psychology Review"
+    publisher: Elsevier
+    adapter: elsevier
+    url: "https://www.sciencedirect.com/journal/clinical-psychology-review/about/call-for-papers"
+    verified: "no"     # verify: sciencedirect.com disallows automated fetches (robots.txt)
+  - id: ijir
+    name: "International Journal of Intercultural Relations"
+    publisher: Elsevier
+    adapter: elsevier
+    url: "https://www.sciencedirect.com/journal/international-journal-of-intercultural-relations/about/call-for-papers"
+    verified: "no"     # verify: sciencedirect.com disallows automated fetches (robots.txt)
